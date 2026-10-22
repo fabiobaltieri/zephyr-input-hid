@@ -38,4 +38,7 @@ target_sources_ifdef(CONFIG_DT_HAS_XINPUT_ENABLED app PRIVATE src/xinput.c)
 target_sources_ifdef(CONFIG_DT_HAS_TI_DRV8830_ENABLED app PRIVATE src/drv8830.c)
 target_sources_ifdef(CONFIG_DT_HAS_PM_CONTROL_ENABLED app PRIVATE src/pm_control.c)
 
+target_sources_ifdef(CONFIG_DT_HAS_ESB_TX_ENABLED app PRIVATE src/esb_tx.c)
+target_sources_ifdef(CONFIG_DT_HAS_ESB_RX_ENABLED app PRIVATE src/esb_rx.c)
+
 target_sources_ifdef(CONFIG_USB_DEVICE_STACK_NEXT app PRIVATE src/usbd.c)

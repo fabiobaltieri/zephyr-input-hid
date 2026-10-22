@@ -33,6 +33,7 @@ static void pm_control_cb(enum event_code code)
 		break;
 	case EVENT_BT_CONNECTED:
 	case EVENT_USB_CONNECTED:
+	case EVENT_ESB_START:
 		for (i = 0; i < ARRAY_SIZE(connect_on); i++) {
 			pm_device_runtime_get(connect_on[i]);
 		}

@@ -1,0 +1,7 @@
+description: ESB TX
+
+compatible: "esb-tx"
+
+properties:
+  input:
+    type: phandles
