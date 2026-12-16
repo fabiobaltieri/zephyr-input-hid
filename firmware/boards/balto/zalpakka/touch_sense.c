@@ -52,7 +52,8 @@ static void touch_sense_loop(void)
 
 	touch = i > TOUCH_THRESHOLD;
 	if (touch != data.touch) {
-		input_report_key(dev, INPUT_BTN_TOUCH, touch, true, K_FOREVER);
+		input_report_key(dev, INPUT_BTN_TOUCH, touch);
+		input_sync(dev);
 	}
 	data.touch = touch;
 }

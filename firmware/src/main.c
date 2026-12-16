@@ -166,7 +166,7 @@ static void blink_input_cb(struct input_event *evt, void *user_data)
 	}
 #endif
 
-	if (!evt->sync) {
+	if (evt->type != INPUT_EV_SYN) {
 		return;
 	}
 

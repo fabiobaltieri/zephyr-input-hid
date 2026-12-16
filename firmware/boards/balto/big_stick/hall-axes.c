@@ -61,9 +61,11 @@ static void tmag_handler(struct k_work *work)
 		int32_t out = clamp((deg - devs[i].min) * 0xff / range, 0, 0xff);
 
 		if (devs[i].last_val != out) {
-			input_report_abs(dev, devs[i].axis, out, true, K_FOREVER);
+			input_report_abs(dev, devs[i].axis, out);
 		}
 		devs[i].last_val = out;
+
+		input_sync(dev);
 
 		LOG_DBG("%s: %5d %3d", dev->name, deg, out);
 	}

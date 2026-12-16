@@ -25,6 +25,10 @@ K_WORK_DELAYABLE_DEFINE(sleep_dwork, sleep_handler);
 
 static void pmw_cb(struct input_event *evt, void *user_data)
 {
+	if (evt->type != INPUT_EV_SYN) {
+		return;
+	}
+
 	if (!force_awake) {
 		pmw3610_force_awake(pmw, true);
 		force_awake = true;

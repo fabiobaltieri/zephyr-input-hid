@@ -89,21 +89,30 @@ static void esb_tx_rel(struct input_event *evt)
 	code = evt->code;
 	value = evt->value;
 
-	switch (code) {
-	case INPUT_REL_X:
-		state.x += value;
+	switch (evt->type) {
+	case INPUT_EV_REL:
+		switch (code) {
+		case INPUT_REL_X:
+			state.x += value;
+			break;
+		case INPUT_REL_Y:
+			state.y += value;
+			break;
+		case INPUT_REL_WHEEL:
+			state.z += value;
+			break;
+		}
+		return;
+	case INPUT_EV_SYN:
+		if (evt->code != INPUT_SYN_REPORT) {
+			return;
+		}
 		break;
-	case INPUT_REL_Y:
-		state.y += value;
-		break;
-	case INPUT_REL_WHEEL:
-		state.z += value;
-		break;
+	default:
+		return;
 	}
 
-	if (evt->sync) {
-		send_state();
-	}
+	send_state();
 }
 
 static void esb_tx_cb(struct input_event *evt, void *user_data)

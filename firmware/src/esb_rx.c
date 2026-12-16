@@ -41,29 +41,32 @@ static void process_payload(struct esb_frame *data)
 	}
 
 	if (bit_changed(data, 0)) {
-		input_report_key(dev, INPUT_BTN_LEFT, data->btn & BIT(0), true, K_FOREVER);
+		input_report_key(dev, INPUT_BTN_LEFT, data->btn & BIT(0));
 	}
 	if (bit_changed(data, 1)) {
-		input_report_key(dev, INPUT_BTN_RIGHT, data->btn & BIT(1), true, K_FOREVER);
+		input_report_key(dev, INPUT_BTN_RIGHT, data->btn & BIT(1));
 	}
 	if (bit_changed(data, 2)) {
-		input_report_key(dev, INPUT_BTN_MIDDLE, data->btn & BIT(2), true, K_FOREVER);
+		input_report_key(dev, INPUT_BTN_MIDDLE, data->btn & BIT(2));
 	}
 	if (bit_changed(data, 3)) {
-		input_report_key(dev, INPUT_BTN_SIDE, data->btn & BIT(3), true, K_FOREVER);
+		input_report_key(dev, INPUT_BTN_SIDE, data->btn & BIT(3));
 	}
 	if (bit_changed(data, 4)) {
-		input_report_key(dev, INPUT_BTN_EXTRA, data->btn & BIT(4), true, K_FOREVER);
+		input_report_key(dev, INPUT_BTN_EXTRA, data->btn & BIT(4));
 	}
 	if (bit_changed(data, 5)) {
-		input_report_key(dev, INPUT_BTN_FORWARD, data->btn & BIT(5), true, K_FOREVER);
+		input_report_key(dev, INPUT_BTN_FORWARD, data->btn & BIT(5));
 	}
 	if (bit_changed(data, 6)) {
-		input_report_key(dev, INPUT_BTN_BACK, data->btn & BIT(6), true, K_FOREVER);
+		input_report_key(dev, INPUT_BTN_BACK, data->btn & BIT(6));
 	}
 	if (bit_changed(data, 7)) {
-		input_report_key(dev, INPUT_BTN_TASK, data->btn & BIT(7), true, K_FOREVER);
+		input_report_key(dev, INPUT_BTN_TASK, data->btn & BIT(7));
 	}
+
+
+	input_sync(dev);
 
 	int16_t x_delta = data->x - prev_data.x;
 	int16_t y_delta = data->y - prev_data.y;

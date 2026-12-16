@@ -35,39 +35,41 @@ static void seq_thread(void *arg1, void *arg2, void *arg3)
 
 		switch (code) {
 		case SEQ_LEFT:
-			input_report_key(dev, INPUT_KEY_LEFT, 1, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_LEFT, 1);
 			k_sleep(K_MSEC(10));
-			input_report_key(dev, INPUT_KEY_LEFT, 0, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_LEFT, 0);
 			break;
 		case SEQ_RIGHT:
-			input_report_key(dev, INPUT_KEY_RIGHT, 1, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_RIGHT, 1);
 			k_sleep(K_MSEC(10));
-			input_report_key(dev, INPUT_KEY_RIGHT, 0, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_RIGHT, 0);
 			break;
 		case SEQ_P_5:
-			input_report_key(dev, INPUT_KEY_P, 1, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_P, 1);
 			k_sleep(K_MSEC(10));
-			input_report_key(dev, INPUT_KEY_P, 0, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_P, 0);
 			k_sleep(K_MSEC(200));
-			input_report_key(dev, INPUT_KEY_5, 1, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_5, 1);
 			k_sleep(K_MSEC(10));
-			input_report_key(dev, INPUT_KEY_5, 0, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_5, 0);
 			break;
 		case SEQ_X:
-			input_report_key(dev, INPUT_KEY_X, 1, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_X, 1);
 			k_sleep(K_MSEC(10));
-			input_report_key(dev, INPUT_KEY_X, 0, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_X, 0);
 			break;
 		case SEQ_GRAVE_U:
-			input_report_key(dev, INPUT_KEY_GRAVE, 1, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_GRAVE, 1);
 			k_sleep(K_MSEC(10));
-			input_report_key(dev, INPUT_KEY_GRAVE, 0, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_GRAVE, 0);
 			k_sleep(K_MSEC(200));
-			input_report_key(dev, INPUT_KEY_U, 1, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_U, 1);
 			k_sleep(K_MSEC(10));
-			input_report_key(dev, INPUT_KEY_U, 0, true, K_FOREVER);
+			input_report_key(dev, INPUT_KEY_U, 0);
 			break;
 		};
+
+		input_sync(dev);
 
 		k_sleep(K_MSEC(10));
 	}

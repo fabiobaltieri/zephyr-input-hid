@@ -72,7 +72,7 @@ static bool auto_poweroff_hold;
 
 static void auto_poweroff_cb(struct input_event *evt, void *user_data)
 {
-	if (evt->type == INPUT_EV_ABS) {
+	if (evt->type != INPUT_EV_KEY) {
 		return;
 	}
 

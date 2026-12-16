@@ -142,8 +142,9 @@ static void gyro_loop(void)
 	z = v.z;
 
 	if (x || y || z) {
-		input_report_rel(dev, INPUT_REL_X, -z, false, K_FOREVER);
-		input_report_rel(dev, INPUT_REL_Y, x, true, K_FOREVER);
+		input_report_rel(dev, INPUT_REL_X, -z);
+		input_report_rel(dev, INPUT_REL_Y, x);
+		input_sync(dev);
 	}
 }
 
@@ -173,7 +174,7 @@ static void imu_configure(const struct device *dev, int freq, int full_scale)
 
 static void gyro_input_cb(struct input_event *evt, void *user_data)
 {
-	if (evt->code == INPUT_BTN_TOUCH) {
+	if (evt->type == INPUT_EV_KEY && evt->code == INPUT_BTN_TOUCH) {
 		if (evt->value) {
 			atomic_set(&gyro_active, 1);
 		} else {

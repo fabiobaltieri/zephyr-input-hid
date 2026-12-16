@@ -288,6 +288,10 @@ static void xinput_cb(struct input_event *evt, void *user_data)
 	const struct device *dev = user_data;
 	struct xinput_report report;
 
+	if (evt->type != INPUT_EV_KEY) {
+		return;
+	}
+
 	memset(&report, 0, sizeof(report));
 	report.report_id = 0;
 	report.report_size = sizeof(report);

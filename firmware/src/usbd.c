@@ -209,7 +209,6 @@ static void input_wakeup_cb(struct input_event *evt, void *user_data)
 	}
 
 	if (evt->type != INPUT_EV_KEY ||
-	    !evt->sync ||
 	    evt->value == 0) {
 		return;
 	}

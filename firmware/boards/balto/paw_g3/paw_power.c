@@ -26,7 +26,7 @@ K_WORK_DELAYABLE_DEFINE(sleep_dwork, sleep_handler);
 
 static void power_btn_cb(struct input_event *evt, void *user_data)
 {
-	if (evt->code != INPUT_BTN_TASK) {
+	if (!(evt->type == INPUT_EV_KEY && evt->code == INPUT_BTN_TASK)) {
 		return;
 	}
 
@@ -48,7 +48,7 @@ INPUT_CALLBACK_DEFINE(buttons, power_btn_cb, NULL);
 
 static void power_paw_cb(struct input_event *evt, void *user_data)
 {
-	if (!evt->sync) {
+	if (evt->type != INPUT_EV_SYN) {
 		return;
 	}
 

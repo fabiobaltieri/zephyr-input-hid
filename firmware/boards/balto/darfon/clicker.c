@@ -18,7 +18,7 @@ static K_WORK_DELAYABLE_DEFINE(click_dwork, click_handler);
 
 static void clicker_cb(struct input_event *evt, void *user_data)
 {
-	if (!evt->sync) {
+	if (evt->type != INPUT_EV_KEY) {
 		return;
 	}
 
@@ -39,19 +39,30 @@ static void input_cb(struct input_event *evt, void *user_data)
 {
 	static int col, row, val;
 
-	switch (evt->code) {
-	case INPUT_ABS_X:
-		col = evt->value;
+	switch (evt->type) {
+	case INPUT_EV_ABS:
+		switch (evt->code) {
+		case INPUT_ABS_X:
+			col = evt->value;
+			break;
+		case INPUT_ABS_Y:
+			row = evt->value;
+			break;
+		default:
+			break;
+		}
+		return;
+	case INPUT_EV_KEY:
+		if (evt->code == INPUT_BTN_TOUCH) {
+			val = evt->value;
+		}
+		return;
+	case INPUT_EV_SYN:
+		if (evt->code != INPUT_SYN_REPORT) {
+			return;
+		}
 		break;
-	case INPUT_ABS_Y:
-		row = evt->value;
-		break;
-	case INPUT_BTN_TOUCH:
-		val = evt->value;
-		break;
-	}
-
-	if (!evt->sync) {
+	default:
 		return;
 	}
 

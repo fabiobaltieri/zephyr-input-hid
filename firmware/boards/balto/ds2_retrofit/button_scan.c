@@ -92,7 +92,9 @@ static void button_scan_group(const struct gpio_dt_spec *gpios,
 		WRITE_BIT(data.state, j, val);
 
 		if (old_state != data.state) {
-			input_report_key(dev, codes[i], val, true, K_FOREVER);
+			input_report_key(dev, codes[i], val);
+			input_sync(dev);
+
 			last_update[i] = time_now;
 			LOG_DBG("button_scan[%d]: %d", j, val);
 		}
